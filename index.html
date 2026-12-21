@@ -2,122 +2,596 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tudo bem por aqui - Privacidade</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tudo bem por aqui - Privacidade</title>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --pink: #ff4fa3;
+    --pink-light: #ff8bc4;
+    --background: #090609;
+    --panel: #171017;
+    --border: #392035;
+    --text: #f7eaf2;
+    --muted: #b9a5b3;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* FUNDO DE FOGO ROSA */
+
+.fire-background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 100%,
+        #5e123f 0%,
+        #210c20 30%,
+        #090609 75%);
+}
+
+.flame {
+    position: absolute;
+    bottom: -180px;
+    width: 180px;
+    height: 380px;
+    background: linear-gradient(
+        to top,
+        #ff168b,
+        #ff4fa3 35%,
+        #c2188b 65%,
+        transparent
+    );
+    border-radius: 50% 50% 20% 20%;
+    filter: blur(35px);
+    opacity: .25;
+    animation: fogo 5s ease-in-out infinite alternate;
+}
+
+.flame:nth-child(1) {
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.flame:nth-child(2) {
+    left: 35%;
+    height: 450px;
+    animation-delay: 1.5s;
+}
+
+.flame:nth-child(3) {
+    right: 5%;
+    height: 400px;
+    animation-delay: 2s;
+}
+
+.flame:nth-child(4) {
+    right: 35%;
+    height: 300px;
+    animation-delay: 3s;
+}
+
+@keyframes fogo {
+    0% {
+        transform: translateY(0) scaleX(.8) rotate(-8deg);
+        opacity: .15;
+    }
+
+    50% {
+        transform: translateY(-90px) scaleX(1.2) rotate(8deg);
+        opacity: .4;
+    }
+
+    100% {
+        transform: translateY(-30px) scaleX(.9) rotate(-5deg);
+        opacity: .2;
+    }
+}
+
+/* PARTÍCULAS ROSAS */
+
+.particle {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: var(--pink);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--pink);
+    pointer-events: none;
+    z-index: -1;
+    animation: subir linear infinite;
+}
+
+@keyframes subir {
+    from {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: .8;
+    }
+
+    to {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* CABEÇALHO */
+
+header {
+    background: rgba(12, 7, 12, .88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    padding: 25px 8%;
+    text-align: center;
+    animation: aparecer .8s ease;
+}
+
+.site-logo {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 2px solid var(--pink);
+    box-shadow: 0 0 25px #ff4fa355;
+    margin-bottom: 10px;
+}
+
+header h1 {
+    font-size: 30px;
+    color: white;
+    text-shadow: 0 0 15px #ff4fa355;
+}
+
+header p {
+    color: var(--muted);
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 28px;
+    margin-top: 22px;
+}
+
+nav a {
+    color: var(--pink-light);
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: white;
+    text-shadow: 0 0 12px var(--pink);
+}
+
+/* CONTEÚDO */
+
+main {
+    max-width: 1050px;
+    margin: auto;
+    padding: 55px 25px;
+}
+
+section {
+    margin-bottom: 65px;
+    animation: aparecer .9s ease;
+}
+
+h2 {
+    font-size: 29px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+h3 {
+    color: white;
+    margin-bottom: 8px;
+}
+
+p {
+    color: var(--muted);
+}
+
+/* INÍCIO */
+
+#inicio {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(
+        135deg,
+        rgba(42, 13, 34, .95),
+        rgba(17, 9, 17, .95)
+    );
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 0 35px #ff168b12;
+}
+
+#inicio h2 {
+    font-size: 38px;
+    color: var(--pink-light);
+    text-shadow: 0 0 20px #ff168b55;
+}
+
+#inicio p {
+    max-width: 650px;
+    margin: 15px auto;
+}
+
+/* DOWNLOADS */
+
+.download-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.download-link {
+    color: #ff78b9;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 12px 5px;
+    transition: .3s;
+}
+
+.download-link:hover {
+    color: white;
+    text-shadow: 0 0 15px var(--pink);
+    transform: translateY(-3px);
+}
+
+.download-link i {
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.card {
+    background: rgba(24, 14, 24, .94);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    transition: .3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--pink);
+    box-shadow: 0 8px 30px #ff168b22;
+}
+
+.card i {
+    color: var(--pink);
+    width: 30px;
+    height: 30px;
+    margin-bottom: 15px;
+}
+
+/* INSTALAÇÃO */
+
+ol {
+    padding-left: 25px;
+    margin-top: 20px;
+}
+
+li {
+    color: var(--muted);
+    padding: 5px;
+}
+
+/* DIVISORES */
+
+hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--pink),
+        transparent
+    );
+    margin: 55px 0;
+    opacity: .5;
+}
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    background: rgba(12, 7, 12, .95);
+    border-top: 1px solid var(--border);
+    padding: 35px 15px;
+}
+
+footer h3 {
+    font-size: 20px;
+    color: var(--pink-light);
+}
+
+footer p {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* CELULAR */
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    #inicio h2 {
+        font-size: 29px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    main {
+        padding: 30px 16px;
+    }
+}
+</style>
 </head>
+
 <body>
 
-    <header>
-        <h1>🔒 Tudo bem por aqui</h1>
-        <p>Sua privacidade em primeiro lugar.</p>
+<!-- FUNDO ANIMADO -->
 
-        <nav>
-            <a href="#inicio">Início</a>
-            <a href="#recursos">Recursos</a>
-            <a href="#instalacao">Instalação</a>
-            <a href="#sobre">Sobre</a>
-        </nav>
-    </header>
+<div class="fire-background">
+    <div class="flame"></div>
+    <div class="flame"></div>
+    <div class="flame"></div>
+    <div class="flame"></div>
+</div>
 
-    <main>
+<!-- CABEÇALHO -->
 
-        <section id="inicio">
-            <h2>Sua navegação, suas regras.</h2>
+<header>
 
-            <p>
-                Proteja sua privacidade com o Tudo bem por aqui.
-                Uma extensão criada para ajudar você a controlar
-                e limpar seus dados de navegação.
-            </p>
+    <!-- COLOQUE O LINK DA SUA IMAGEM AQUI -->
+    <img
+        class="site-logo"
+        src="https://www.google.com/imgres?q=veeronica%20forsaken%20fanart&imgurl=https%3A%2F%2Fi.pinimg.com%2F736x%2Fa1%2Fc6%2Fb1%2Fa1c6b1b9aa731e7e645e6677201efeaf.jpg&imgrefurl=https%3A%2F%2Fwww.pinterest.com%2Fpin%2F885520345520810187%2F&docid=4APZkb3fyh1PUM&tbnid=ATxUy3m7Wkx3AM&vet=12ahUKEwjuwpG9o-OYAxU2H7kGHXWUALUQnPAOegQIaxAA..i&w=736&h=736&hcb=2&ved=2ahUKEwjuwpG9o-OYAxU2H7kGHXWUALUQnPAOegQIaxAA"
+        alt="Logo do site"
+    >
 
-            <a href="tudo-bem-por-aqui.zip" download>
-                <button>Baixar extensão (.ZIP)</button>
-            </a>
+    <h1>Tudo bem por aqui</h1>
 
-            <p>Compatível com Google Chrome.</p>
-        </section>
+    <p>Sua privacidade em primeiro lugar.</p>
 
-        <hr>
+    <nav>
+        <a href="#inicio">Início</a>
+        <a href="#recursos">Recursos</a>
+        <a href="#instalacao">Instalação</a>
+        <a href="#sobre">Sobre</a>
+    </nav>
 
-        <section id="recursos">
-            <h2>O que nossa extensão oferece?</h2>
+</header>
 
-            <article>
-                <h3>🧹 Limpeza de histórico</h3>
-                <p>Limpe seu histórico de navegação.</p>
-            </article>
+<main>
 
-            <article>
-                <h3>🍪 Limpeza de cookies</h3>
-                <p>Apague cookies e dados de sites selecionados.</p>
-            </article>
+<section id="inicio">
 
-            <article>
-                <h3>🛡️ Privacidade</h3>
-                <p>Tenha mais controle sobre seus dados.</p>
-            </article>
+    <h2>Sua navegação, suas regras.</h2>
 
-            <article>
-                <h3>⚙️ Controle personalizado</h3>
-                <p>Escolha quais dados deseja apagar.</p>
-            </article>
-        </section>
+    <p>
+        Proteja sua privacidade com o Tudo bem por aqui.
+        Uma extensão criada para ajudar você a controlar
+        e limpar seus dados de navegação.
+    </p>
 
-        <hr>
+    <div class="download-links">
 
-        <section id="instalacao">
-            <h2>Como instalar?</h2>
+        <a class="download-link"
+           href="tudo-bem-por-aqui.zip"
+           download>
+            <i data-lucide="download"></i>
+            Baixar Tudo bem por aqui (.ZIP)
+        </a>
 
-            <ol>
-                <li>Baixe o arquivo ZIP pelo botão acima.</li>
-                <li>Extraia o arquivo em uma pasta.</li>
-                <li>Abra o Google Chrome.</li>
-                <li>Acesse chrome://extensions.</li>
-                <li>Ative o Modo do desenvolvedor.</li>
-                <li>Clique em Carregar sem compactação.</li>
-                <li>Selecione a pasta extraída.</li>
-            </ol>
+        <a class="download-link"
+           href="download-guardian.zip"
+           download>
+            <i data-lucide="shield-check"></i>
+            Baixar Download Guardian (.ZIP)
+        </a>
 
-            <p>Pronto! Sua extensão está instalada.</p>
-        </section>
+    </div>
 
-        <hr>
+    <p style="font-size:12px;margin-top:15px">
+        Compatível com Google Chrome.
+    </p>
 
-        <section id="sobre">
-            <h2>Sobre o projeto</h2>
+</section>
 
-            <p>
-                Tudo bem por aqui é um projeto desenvolvido
-                com o objetivo de proporcionar mais controle
-                e praticidade na limpeza dos dados de navegação.
-            </p>
+<hr>
 
-            <p>
-                Não coletamos nem enviamos dados pessoais
-                para servidores externos.
-            </p>
-        </section>
+<section id="recursos">
 
-        <hr>
+    <h2>O que nossas extensões oferecem?</h2>
 
-        <section id="privacidade">
-            <h2>Privacidade e segurança</h2>
+    <div class="cards">
 
-            <p>
-                A privacidade do usuário é uma prioridade.
-                Consulte nossa política de privacidade para
-                conhecer como a extensão funciona.
-            </p>
-        </section>
+        <article class="card">
+            <i data-lucide="history"></i>
+            <h3>Limpeza de histórico</h3>
+            <p>Limpe seu histórico de navegação.</p>
+        </article>
 
-    </main>
+        <article class="card">
+            <i data-lucide="cookie"></i>
+            <h3>Limpeza de cookies</h3>
+            <p>Apague cookies e dados de sites selecionados.</p>
+        </article>
 
-    <footer>
-        <h3>🔒 Tudo bem por aqui</h3>
-        <p>Sua privacidade em primeiro lugar.</p>
-        <p>© 2026 - Todos os direitos reservados.</p>
-    </footer>
+        <article class="card">
+            <i data-lucide="shield-check"></i>
+            <h3>Download Guardian</h3>
+            <p>Controle downloads inesperados e peça autorização antes de baixar arquivos.</p>
+        </article>
+
+        <article class="card">
+            <i data-lucide="settings"></i>
+            <h3>Controle personalizado</h3>
+            <p>Escolha quais dados deseja apagar e personalize sua proteção.</p>
+        </article>
+
+    </div>
+
+</section>
+
+<hr>
+
+<section id="instalacao">
+
+    <h2>Como instalar?</h2>
+
+    <ol>
+        <li>Baixe a extensão desejada pelo link acima.</li>
+        <li>Extraia o arquivo ZIP em uma pasta.</li>
+        <li>Abra o Google Chrome.</li>
+        <li>Acesse chrome://extensions.</li>
+        <li>Ative o Modo do desenvolvedor.</li>
+        <li>Clique em Carregar sem compactação.</li>
+        <li>Selecione a pasta extraída.</li>
+    </ol>
+
+    <p style="margin-top:20px">
+        Pronto! Sua extensão está instalada.
+    </p>
+
+</section>
+
+<hr>
+
+<section id="sobre">
+
+    <h2>Sobre o projeto</h2>
+
+    <p>
+        Tudo bem por aqui é um projeto desenvolvido
+        com o objetivo de proporcionar mais controle
+        e praticidade na limpeza dos dados de navegação.
+    </p>
+
+    <p style="margin-top:12px">
+        Nossas ferramentas são desenvolvidas com foco
+        em privacidade, segurança e simplicidade.
+    </p>
+
+</section>
+
+<hr>
+
+<section id="privacidade">
+
+    <h2>Privacidade e segurança</h2>
+
+    <p>
+        A privacidade do usuário é uma prioridade.
+        Consulte nossa política de privacidade para
+        conhecer como cada extensão funciona.
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+
+    <h3>🔒 Tudo bem por aqui</h3>
+
+    <p>Sua privacidade em primeiro lugar.</p>
+
+    <p>© 2026 - Todos os direitos reservados.</p>
+
+</footer>
+
+<script>
+lucide.createIcons();
+
+// Criar partículas rosas no fundo
+for (let i = 0; i < 25; i++) {
+    const particle = document.createElement("div");
+
+    particle.className = "particle";
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration =
+        (5 + Math.random() * 9) + "s";
+
+    particle.style.animationDelay =
+        Math.random() * 8 + "s";
+
+    document.body.appendChild(particle);
+}
+</script>
 
 </body>
 </html>
